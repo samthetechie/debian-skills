@@ -74,3 +74,5 @@ restrictions or Linux privileges affect an operation.
 - https://mate-desktop.org/docs/
 - https://specifications.freedesktop.org/
 - Installed manual pages and package documentation.
+
+- [Contribute](contribute.md): upstream contribution and Debian packaging.
