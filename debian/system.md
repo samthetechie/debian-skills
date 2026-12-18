@@ -184,3 +184,31 @@ Prefer narrowly scoped, explicitly approved native
 execution over indirect or incomplete measurements.
 
 Do not confuse sandbox restrictions with a need for root.
+
+### Establish operational intent before repair
+
+A failed service does not automatically justify repair.
+Establish whether the user actually requires the service
+before installing dependencies, changing configuration
+or restoring operation.
+
+Verified case study: Suricata 7.0.10 on Debian 13.
+
+- Identified a failed forking service.
+- Distinguished successful ExecStart from daemon failure.
+- Recovered diagnostic evidence from application logs
+  despite restricted system journal visibility.
+- Correlated a nonexistent capture interface with
+  kernel interface state and routing information.
+- Identified missing detection rules independently.
+- Installed the native rule updater through Polkit.
+- Successfully generated and validated 53748 enabled rules.
+- Backed up configuration and corrected the capture interface.
+- Observed successful service startup.
+
+Full packet processing and steady-state resource consumption
+were not verified. Systemd active state alone does not
+establish application readiness.
+
+Do not confuse restoring functionality with establishing
+that the functionality is desirable.
