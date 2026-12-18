@@ -141,3 +141,7 @@ observations over speculative configuration advice.
 
 This is an independent community project, not an official
 Debian, MATE, Omarchy or OpenAI project.
+
+## Licence
+
+[MIT](LICENSE)
