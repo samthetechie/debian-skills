@@ -187,3 +187,77 @@ with every agent or a fresh Debian installation.
 
 Personal screenshot infrastructure was removed from the
 portable skills. Native X11 capture remains supported.
+
+## Reversible desktop manipulation and executable resources
+
+Verified on Debian 13, MATE panel 1.27.1-4.1,
+X11 and Codex CLI 0.179.0.
+
+### Native configuration
+
+- dconf load merges configuration rather than replacing it.
+- Isolated reset/load restored the original stored configuration.
+- Live panel size changed from 24 to 40 and back to 24.
+- X11 geometry confirmed the corresponding graphical changes.
+- Native and programmatic launcher creation and removal worked.
+- Both persistent configuration stores were restored exactly
+  in content comparisons.
+- No panel or desktop restart was required.
+
+### Executable implementation
+
+Resource: debian/scripts/mate-panel-launcher.py
+
+Verified:
+- Syntax, dependencies and CLI argument parsing.
+- Read-only inspection.
+- Automatic unused object allocation.
+- Desktop entry generation and validation.
+- Native registration and removal.
+- Preservation of unrelated configuration.
+- Exact restoration of configuration and file contents.
+- Invalid Exec field code rejection and automatic file cleanup.
+
+### Agent integration experiment
+
+Documentation-only execution repeatedly failed despite
+successful manual verification of the native interfaces.
+
+Observed blockers included incorrect assumptions about
+graphical automation, sandbox restrictions and backup
+creation, followed by an unsuccessful creation operation.
+
+After introducing the executable resource, a fresh Codex
+session received the original natural-language task without
+explicit instructions to use the script.
+
+Codex independently selected the executable, obtained host
+approval, captured a baseline, created the launcher and
+waited for human confirmation.
+
+Functional execution, removal and restoration were reported
+successful by the operator.
+
+The creation phase took 47 seconds and reported 178.8k
+cumulative tokens, 86% cached. The previous unsuccessful
+session accumulated 529.8k tokens, 93% cached.
+
+These are individual observations, not a controlled benchmark.
+
+### Architectural conclusion
+
+Use executable resources for repeatable operations where
+procedural reconstruction has demonstrated poor reliability.
+Retain native interface documentation for inspection,
+adaptation and troubleshooting.
+
+The agent interprets intent and obtains authority.
+Verified deterministic code performs the operation.
+
+### Remaining limitations
+
+Concurrent modifications, abrupt termination and failures
+during intermediate GSettings writes remain unverified.
+The implementation is not a transactional configuration
+manager. File comparisons establish content equivalence,
+not complete filesystem metadata equivalence.
