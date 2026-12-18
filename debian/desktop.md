@@ -173,3 +173,29 @@ Verify environment inheritance through /proc/PID/environ.
 
 This procedure successfully applied MATE_PANEL_APPLETS_DIR
 while preserving the active desktop session.
+
+## Reversible dconf configuration
+
+Tested with dconf-cli 0.40.0 on Debian 13.
+
+An isolated configuration experiment verified that:
+- dconf dump captures stored configuration.
+- dconf load merges values into the existing subtree.
+- Keys introduced after a backup survive load alone.
+- Recursive reset followed by load restored the exact
+  original stored configuration, verified using diff.
+
+Prefer targeted restoration of individual changed keys.
+
+When restoring an entire subtree:
+- Retain the original backup until verification succeeds.
+- Inspect the backup and confirm the exact target path.
+- Obtain authorisation before recursive reset.
+- Account for failure between reset and load.
+- Compare the restored dump against the original.
+
+Stored configuration equivalence does not establish
+effective schema defaults or live graphical equivalence.
+
+Panel launcher files are stored separately from dconf.
+A dconf backup alone is not a complete panel backup.
