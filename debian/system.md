@@ -212,3 +212,27 @@ establish application readiness.
 
 Do not confuse restoring functionality with establishing
 that the functionality is desirable.
+
+### Measure operational cost before retaining a service
+
+Use systemd cgroup accounting for service resource usage.
+Resolve the MainPID rather than assuming the executable
+name matches the process name.
+
+Distinguish startup CPU consumption from steady-state
+CPU utilisation using interval-based measurements.
+
+Verified Suricata case on Positron:
+- Engine readiness required approximately 145 seconds.
+- 53748 rules loaded successfully.
+- Live packet capture confirmed.
+- Light-traffic CPU usage: 1.1% of one logical CPU.
+- Cgroup memory consumption: approximately 537 MiB.
+- Stopping the service recovered 539 MiB available RAM.
+- Available memory increased from 2286 to 2825 MiB.
+- No immediate memory pressure in either state.
+
+Use reversible stop/start experiments to measure overhead.
+Do not equate occupied swap with active memory pressure.
+Do not infer heavy-load performance from idle measurements.
+Disable automatic startup only with user authorisation.
