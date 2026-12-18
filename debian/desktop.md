@@ -261,6 +261,25 @@ object list reproduces all native cleanup behaviour.
 
 ### Programmatic panel launcher lifecycle
 
+Prefer the verified executable implementation in
+`scripts/mate-panel-launcher.py`, relative to this guide.
+Inspect its `--help` before use. Do not reconstruct the
+implementation from the reference procedure below.
+
+The script provides create, inspect and remove operations.
+Discover the actual panel and suitable position first.
+Capture the configuration and launcher directory before
+mutation when exact restoration is required.
+
+Use scoped host execution approval for the script when
+live session access is restricted. Verify its exit status
+and output before proceeding.
+
+The implementation has passed native creation, removal,
+exact restoration and invalid desktop entry recovery tests.
+Recovery from interrupted GSettings writes, concurrent
+modifications and abrupt termination remains unverified.
+
 Verified on MATE panel 1.27.1-4.1 under X11.
 
 Graphical automation is not required to create or remove
