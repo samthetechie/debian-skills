@@ -16,7 +16,7 @@ Read only the guides relevant to the requested task.
 - [Desktop](desktop.md): windows, workspaces, panels, shortcuts, displays and input.
 - [Shell](shell.md): shells, terminal, PATH, aliases and scripts.
 - [Theming](theming.md): GTK, Marco, icons, cursors, fonts and wallpapers.
-- [Applications](apps.md): launchers, desktop entries, MIME associations and desktop utilities.
+- [Applications](apps.md): launchers, desktop entries, MIME associations and native GUI development.
 - [System](system.md): packages, hardware, services, networking and diagnostics.
 - [Hooks](hooks.md): scheduling, event triggers, autostart and automation.
 - [Capture](capture.md): screenshots, clipboard, windows and visual verification.

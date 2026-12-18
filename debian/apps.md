@@ -88,3 +88,82 @@ Preserve existing associations and configuration.
 - man xdg-mime
 - man xdg-open
 - man zenity
+
+## Native application development
+
+Select the smallest implementation appropriate to the task:
+
+- Shell and Zenity: dialogs, selections, notifications
+  and simple interactive wrappers around existing commands.
+- Python and PyGObject GTK3: persistent windows, multiple
+  controls, application state and asynchronous operations.
+- C and GTK3: native components where compiled code or
+  a specific integration requirement justifies it.
+
+Do not introduce a new application framework merely
+to implement a simple desktop utility.
+
+### Runtime discovery
+
+Check the actual interpreter and toolkit availability.
+For Debian-packaged Python bindings, prefer /usr/bin/python3
+unless the project already uses another verified interpreter.
+
+    /usr/bin/python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk'
+
+For compiled GTK3 applications, check:
+
+    pkg-config --exists gtk+-3.0
+
+Do not assume runtime packages include development headers.
+
+### GTK3 implementation
+
+- Explicitly select Gtk 3.0 before importing Gtk.
+- Reuse native widgets and existing desktop themes.
+- Keep application logic separate from widget callbacks.
+- Do not block the GTK main loop with network requests,
+  subprocess waits or long-running operations.
+- Use GLib timers or asynchronous operations where appropriate.
+- Reuse existing scripts and service interfaces.
+- Keep hardware and privileged execution outside GUI callbacks
+  where existing controller interfaces provide that boundary.
+- Use GtkBuilder for declarative interfaces when useful,
+  not as a mandatory abstraction.
+
+### Verification
+
+- Validate Python syntax with the selected interpreter.
+- Validate GtkBuilder files with gtk-builder-tool when used.
+- Validate desktop entries with desktop-file-validate.
+- Exercise actual application behaviour.
+- Follow capture.md for visual verification.
+- Follow privileges.md for privileged operations.
+
+### Verified development environment
+
+Positron, Debian 13, December 2026:
+
+- Python 3.13.5.
+- PyGObject 3.50.0.
+- GTK3 3.24.49.
+- GTK3 imports succeeded through both shell-resolved Python
+  and /usr/bin/python3.
+- Zenity 4.1.90.
+- gtk-builder-tool and desktop-file-validate available.
+- GCC and pkg-config available.
+- GTK3 development headers absent.
+- pkg-config could not resolve gtk+-3.0.
+- Glade, gtk3-demo and gtk3-widget-factory absent.
+
+These are observed capabilities, not mandatory dependencies.
+Recheck availability on other systems.
+
+### Development references
+
+- https://docs.gtk.org/gtk3/
+- https://pygobject.gnome.org/
+- https://python-gtk-3-tutorial.readthedocs.io/en/latest/
+- https://docs.gtk.org/glib/
+- man zenity
+- man gtk-builder-tool
