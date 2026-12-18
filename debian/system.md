@@ -1,0 +1,186 @@
+# Debian system administration
+
+Use native Debian and Linux administration interfaces.
+Discover actual system state before recommending changes.
+
+## Distribution and hardware
+
+- /etc/os-release: distribution and release.
+- uname: running kernel and architecture.
+- lscpu: processor topology.
+- free: memory availability.
+- lsblk: block devices.
+- findmnt: mounted filesystems.
+- df: filesystem capacity.
+
+Query only information relevant to the task.
+
+## Packages
+
+- dpkg-query: installed package state.
+- apt-cache policy: installed and candidate versions.
+- apt-cache show: package metadata.
+- dpkg -S: package ownership of installed files.
+- apt-mark showhold: held packages.
+- apt-get -s: simulate package transactions.
+
+Inspect existing APT sources and pinning when relevant.
+Distinguish installed versions from cached repository metadata.
+Do not refresh package indexes or install packages
+during read-only inspection.
+
+Review simulated transactions before package changes.
+Do not introduce third-party repositories unnecessarily.
+
+## Services
+
+Use systemd interfaces:
+- systemctl status
+- systemctl show
+- systemctl cat
+- systemctl is-active
+- systemctl is-enabled
+
+Distinguish system services from systemctl --user services.
+Inspect unit definitions and drop-ins before modification.
+Prefer supported overrides to editing vendor unit files.
+
+## Diagnostics
+
+- journalctl: bounded service and system logs.
+- journalctl -k: kernel messages.
+- systemctl --failed: failed units.
+- ps: process inspection.
+- ss: sockets and listening services.
+
+Use explicit time ranges, unit filters and line limits.
+Distinguish permission failures from service failures.
+Run independent diagnostics independently; do not chain with &&.
+Preserve individual command exit statuses and errors.
+Distinguish command success from visibility of host state.
+
+## Networking
+
+- ip: interfaces, addresses and routes.
+- nmcli: NetworkManager state and connections.
+- ss: sockets.
+- getent hosts: system name resolution.
+
+Discover the active network management implementation.
+Do not restart networking during remote sessions
+without explicit authorisation and a recovery path.
+
+## Audio and Bluetooth
+
+Discover the active audio stack.
+Use wpctl for PipeWire/WirePlumber when available.
+Use bluetoothctl and systemctl for Bluetooth inspection.
+
+Preserve existing device-specific scripts and services.
+
+## Verification
+
+Record relevant state before modification.
+Respect privilege and sandbox boundaries.
+Never assume sudo is necessary for inspection.
+Verify actual behaviour, not merely command exit status.
+
+## References
+
+- https://www.debian.org/doc/
+- https://www.debian.org/doc/manuals/debian-reference/
+- man apt-get
+- man dpkg-query
+- man systemctl
+- man journalctl
+- man nmcli
+
+## Verified Codex sandbox behaviour
+
+Reference environment:
+- Positron, Debian 13.8, MATE, X11.
+- Codex 0.171.0.
+- Kernel 6.12.74+deb13+1-amd64.
+- Tested 2026-12-18.
+
+### Native baseline
+
+systemctl is-active bluetooth:
+- Returned active.
+
+ip -brief link show up:
+- Successfully reported host network interfaces.
+- enp3s0 operationally up.
+
+### Read-only sandbox
+
+Verified working:
+- uname -r
+- dpkg-query
+- apt-cache policy
+
+Verified blocked:
+- systemctl is-active bluetooth
+  System bus access denied; exit status 1.
+- ip -brief link show up
+  Netlink socket access denied; exit status 1.
+
+Verified restricted visibility:
+- pgrep -a -x bluetoothd
+  No matching process; exit status 1.
+  Native systemd reported Bluetooth active.
+  Do not infer daemon absence from sandbox process visibility.
+- cat /proc/net/dev
+  Returned only loopback, despite native host interfaces.
+  Do not use this as a host network inventory.
+
+Verified useful alternative:
+- grep -H . /sys/class/net/*/operstate
+  Returned five host interface names and operational states.
+  enp3s0 reported up, consistent with the native baseline.
+  This provides operational state, not complete network
+  configuration or connectivity verification.
+
+### Workspace-write sandbox
+
+Both systemd bus access and netlink socket access remained
+blocked with Operation not permitted.
+
+Workspace-write alone does not resolve these restrictions.
+
+### Operating policy
+
+- Treat sandbox restrictions as measurement limitations.
+- Do not interpret permission errors as system failures.
+- Do not assume procfs represents the host namespace.
+- Use sysfs for interface operational state where sufficient.
+- Do not retry identical blocked commands.
+- Do not escalate privileges or disable sandboxing automatically.
+- Request targeted native measurements when authoritative
+  host state is required and unavailable inside the sandbox.
+
+The precise namespace and sandbox implementation mechanisms
+have not been independently verified.
+
+## Verified user bus restriction
+
+Codex 0.171.0, read-only sandbox:
+- systemctl --user list-units: blocked.
+- systemctl --user list-timers: blocked.
+- systemctl --user is-enabled: blocked.
+
+All reported Operation not permitted.
+
+Stop further queries requiring the same inaccessible
+bus after the first confirmed permission failure.
+Static unit files remain readable.
+
+## Privilege authorisation
+
+Follow privileges.md when sandbox restrictions prevent
+required operations.
+
+Prefer narrowly scoped, explicitly approved native
+execution over indirect or incomplete measurements.
+
+Do not confuse sandbox restrictions with a need for root.
