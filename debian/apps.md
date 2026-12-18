@@ -377,3 +377,43 @@ After uninstalling, verify:
 - No remaining applet metadata or service files.
 
 Preserve unrelated applets and the active session.
+
+## Game and accelerated graphics development
+
+Prefer installed runtimes and existing project conventions.
+
+Verified on Positron (Debian 13):
+- Pygame 2.6.1
+- SDL2 2.32.4
+- LOVE 11.5
+- PyOpenGL 3.1.9
+- Mesa 25.0.7
+- Intel HD Graphics (Bay Trail)
+- OpenGL 4.2 compatibility profile
+- GLSL 4.20
+
+Standard Debian packages:
+- python3-pygame
+- python3-opengl
+- libsdl2-dev
+- love
+
+Use Pygame for lightweight games, LOVE for accelerated
+2D games, and SDL2/OpenGL for native graphics development.
+
+Inspect actual graphics capabilities with glxinfo -B.
+Do not infer runtime OpenGL support from pkg-config versions.
+Do not infer Vulkan hardware support from loader availability.
+
+Verified rendering experiment:
+Pygame and PyOpenGL successfully rendered a continuously
+rotating coloured 3D cube with perspective projection
+and depth testing at approximately 60 FPS.
+
+This establishes functional hardware-accelerated rendering,
+not maximum GPU throughput.
+
+Prefer time-based animation, bounded frame rates,
+clean exit handling and local assets.
+
+Use standard XDG desktop entries for application integration.
