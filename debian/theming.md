@@ -132,3 +132,41 @@ Reference structure:
 Inspect existing stylesheet imports and asset references.
 Never edit package-managed theme files directly.
 Develop custom themes in a separate user-owned directory.
+
+## Custom GTK3 theme development
+
+A minimal GTK3 theme requires a stylesheet at:
+
+    $XDG_DATA_HOME/themes/THEME_NAME/gtk-3.0/gtk.css
+
+For isolated development, use a temporary XDG_DATA_HOME
+and select the theme for the application process:
+
+    XDG_DATA_HOME=TEMP_DIRECTORY GTK_THEME=THEME_NAME APPLICATION
+
+This avoids installing a theme permanently or changing
+the active desktop configuration.
+
+The temporary XDG_DATA_HOME also affects other XDG data
+lookups within the application process.
+
+For complete desktop themes, inspect existing theme
+metadata, GTK assets, Marco decorations and icon inheritance.
+
+## Verified custom theme creation
+
+Tested on Positron with GTK 3.24.49.
+
+A temporary custom theme specified window background
+colour #243b53. The captured background pixel matched
+RGB(36,59,83) exactly.
+
+The application reported BlackMATE through gtk-theme-name,
+despite rendering the custom stylesheet correctly.
+
+Persistent desktop configuration remained unchanged.
+
+The repository contains tests/gtk3-theme-smoke.sh
+to reproduce this experiment.
+
+For graphical sandbox restrictions, follow privileges.md.
