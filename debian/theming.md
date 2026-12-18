@@ -80,3 +80,55 @@ Do not restart the desktop unnecessarily.
 - https://specifications.freedesktop.org/desktop-entry-spec/latest/
 - man fc-match
 - man gsettings
+
+## Isolated theme development
+
+Test GTK3 themes without changing persistent desktop settings:
+
+    GTK_THEME=Adwaita APPLICATION
+
+For visual regression testing, reuse tests/gtk3-smoke.py:
+
+    GTK_THEME=Adwaita GTK_TEST_CAPTURE=/tmp/adwaita.png \
+        /usr/bin/python3 tests/gtk3-smoke.py
+
+Compare decoded image pixels rather than file hashes:
+
+    compare -metric RMSE baseline.png candidate.png difference.png
+
+ImageMagick compare returns 1 when images differ.
+Distinguish this from execution errors.
+
+## Verified theme override behaviour
+
+Tested on Positron with GTK 3.24.49:
+
+- GTK_THEME=BlackMATE rendered a dark interface.
+- GTK_THEME=Adwaita rendered a light interface.
+- Both reported BlackMATE through gtk-theme-name.
+- Background pixels differed: RGB(59,59,62) versus
+  RGB(246,245,244).
+- Normalised pixel RMSE was 0.714102.
+- Persistent desktop GTK configuration remained unchanged.
+
+Do not rely solely on gtk-theme-name to verify an
+environment-variable theme override.
+
+GTK_THEME does not independently select Marco decorations,
+icon themes or cursor themes.
+
+## Existing theme reference
+
+BlackMATE is supplied by the Debian mate-themes package.
+
+Reference structure:
+- index.theme: composite theme metadata.
+- gtk-3.0/gtk.css: imports gtk-main.css.
+- gtk-3.0/gtk-dark.css: imports gtk-main-dark.css.
+- gtk-3.0/: widget styles, application styles and assets.
+- gtk-2.0/: legacy application styling.
+- metacity-1/: Marco-compatible decoration definitions.
+
+Inspect existing stylesheet imports and asset references.
+Never edit package-managed theme files directly.
+Develop custom themes in a separate user-owned directory.
