@@ -1,172 +1,143 @@
 # Debian Agent Skills
 
-Native desktop and system administration skills for
-coding agents on Debian Linux, inspired by Omarchy.
+Give your AI agent native Debian desktop skills.
 
-## Design
+Inspect, customise, extend and troubleshoot your Linux
+desktop using natural language and existing system interfaces.
 
-- Native Linux and desktop interfaces.
-- Progressive disclosure through topic-specific guides.
+Inspired by [Omarchy](https://omarchy.org/).
+Built for Debian and MATE.
+
+## What can I ask my agent to do?
+
+- Create a desktop launcher with a suitable icon.
+- Customise my desktop theme.
+- Build a native panel applet.
+- Create a small graphical application.
+- Investigate why a system service is failing.
+- Configure keyboard shortcuts and scheduled tasks.
+- Build a hardware-accelerated game.
+- Diagnose an application crash.
+
+The skills guide agents towards native tools, existing
+configuration mechanisms and observable verification.
+
+## Design principles
+
+- Discover before modifying.
 - Reuse existing tools and infrastructure.
-- Least-privilege execution and explicit authorisation.
-- Evidence-based inspection and verification.
-- No additional runtime dependencies.
+- Prefer native desktop and operating-system interfaces.
+- Respect sandbox and Linux privilege boundaries.
+- Verify results rather than assume success.
+- Load only the guidance relevant to the task.
 
-## Reference environment
+No additional daemon, agent runtime or skill manager.
+
+## Requirements
+
+Tested reference environment:
 
 - Debian 13 (Trixie)
-- MATE 1.26, X11
-- Zsh
-- OpenAI Codex CLI 0.171.0
+- MATE 1.26 on X11
+- OpenAI Codex CLI 0.179.0
+
+Other desktops and agents may work but have not yet
+been systematically tested.
+
+Individual tasks may require additional native packages.
+The skills guide agents to discover these as needed.
 
 ## Installation
 
-From the repository root:
+Clone this repository and run the following from its root:
 
     mkdir -p ~/.agents/skills
     ln -s "$(pwd)/debian" ~/.agents/skills/debian
 
-Do not overwrite an existing skill without inspecting it.
+If the destination already exists, inspect it first.
+Do not overwrite an existing skill.
+
+No root privileges are required.
 
 ## Usage
 
-Interactive engineering:
+Start Codex with command-specific approval:
 
     codex --sandbox workspace-write --ask-for-approval on-request
 
-Inspection:
+For inspection-only tasks:
 
     codex --sandbox read-only --ask-for-approval on-request
 
-Invoke the skill using $debian.
+Invoke the skill explicitly using `$debian`, or ask
+a relevant operating-system question.
 
-## Guides
+### Automatic routing
 
-| Guide | Purpose |
+For more reliable implicit skill selection, add the
+following instruction to your existing `~/.codex/AGENTS.md`:
+
+    For tasks concerning the local operating system, desktop,
+    themes, icons, windows, panels, applications, packages,
+    services or system configuration, read
+    ~/.agents/skills/debian/SKILL.md and its relevant guides first.
+    Discover the actual desktop and session before selecting
+    configuration interfaces. Never assume GNOME or Wayland.
+    Follow the Debian skill for native system integration,
+    verification and privilege handling.
+
+Preserve any existing agent instructions.
+
+## Skills
+
+| Guide | Capabilities |
 |---|---|
-| SKILL.md | Entry point and operating constraints |
-| privileges.md | Sandbox approval and Linux authentication |
-| desktop.md | MATE desktop configuration |
-| shell.md | Shell and terminal integration |
-| theming.md | Themes, icons, fonts and wallpapers |
-| apps.md | Applications and desktop integration |
-| system.md | System administration and diagnostics |
-| hooks.md | Scheduling and event-driven automation |
-| capture.md | Capture and visual verification |
+| [Desktop](debian/desktop.md) | Windows, panels, workspaces, shortcuts and input |
+| [Shell](debian/shell.md) | Shells, terminals and scripts |
+| [Theming](debian/theming.md) | GTK, Marco, icons, cursors and fonts |
+| [Applications](debian/apps.md) | Native applications, applets, games and GPU rendering |
+| [System](debian/system.md) | Packages, services, hardware and diagnostics |
+| [Hooks](debian/hooks.md) | Scheduling, autostart and event-driven automation |
+| [Capture](debian/capture.md) | Screenshots, clipboard and visual verification |
+| [Privileges](debian/privileges.md) | Sandbox approval and Linux authentication |
+| [Contribute](debian/contribute.md) | Upstream development and Debian packaging |
 
-## Verification status
+## Verification
 
-All seven original topic guides and the foundation
-have been exercised through Codex.
+The project includes native graphical regression tests
+for GTK3 applications, custom themes and MATE panel applets.
 
-Sandbox restrictions and native authorisation mechanisms
-are documented alongside experimental findings.
+See [VERIFICATION.md](VERIFICATION.md) for experimental
+results, tested capabilities and known limitations.
 
-Actual graphical capture and combined Codex-to-Polkit
-execution remain to be verified during practical use.
+## Updating
 
-## Development
+From the repository directory:
 
-Edit the canonical repository files.
-Test changes against the actual environment.
-Document observed behaviour, not anticipated results.
+    git pull --ff-only
 
-## Verified MATE launcher integration
+The installation symlink continues to reference the
+updated skills.
 
-Tested on Positron with Debian 13, MATE and Codex CLI 0.179.0.
+## Uninstalling
 
-| Launcher | Sandbox | Approval |
-|---|---|---|
-| Codex (On Request) | workspace-write | on-request |
-| Codex (Read Only) | read-only | on-request |
+Remove the installation symlink:
 
-Both application entries and MATE panel copies were updated.
+    unlink ~/.agents/skills/debian
 
-Application entries:
-- ~/.local/share/applications/codex-full-access.desktop
-- ~/.local/share/applications/codex-readonly.desktop
+Remove the optional routing instruction from your agent
+configuration if you added it.
 
-Panel entries:
-- ~/.config/mate/panel2.d/default/launchers/codex-full-access.desktop
-- ~/.config/mate/panel2.d/default/launchers/codex-readonly-1.desktop
+This does not undo desktop or system changes made during
+previous agent sessions.
 
-Original filenames were retained to preserve panel references.
+## Contributing
 
-Verified:
-- All four launcher names and execution arguments.
-- Desktop entry syntax using desktop-file-validate.
-- Codex executable availability and version.
-- Skill discovery through the canonical repository symlink.
-- Discovery of all eight topic guides.
+Experiments, bug reports, compatibility findings and
+improvements are welcome.
 
-Runtime launching through MATE has not been independently tested.
+Prefer native interfaces, reproducible tests and documented
+observations over speculative configuration advice.
 
-## Extended development capabilities
-
-The application guide covers native GTK3 applications,
-MATE panel applets and hardware-accelerated graphics.
-
-The contribution guide covers upstream Git workflows
-and standard Debian package maintenance tools.
-
-Verified on Debian 13:
-- Pygame and PyOpenGL hardware-accelerated 3D rendering.
-- OpenGL 4.2 on Intel Bay Trail with Mesa.
-- SDL2 and LOVE installation.
-- Git, GitHub CLI, devscripts, quilt and lintian availability.
-
-Full Debian package builds and LOVE rendering remain untested.
-
-## Automatic skill discovery
-
-Verified with Codex 0.179.0 from the user's home directory,
-without explicitly invoking $debian.
-
-The agent selected the Debian skill, resolved apps.md,
-verified GTK3 and MatePanelApplet 4.0 imports, and
-recommended the existing native applet smoke tests.
-
-An earlier attempt incorrectly inferred applications.md
-instead of apps.md. Explicit guide path resolution
-instructions were added, and the subsequent test passed.
-
-Successful run: three tool calls, 10,622 reported tokens,
-no system modifications.
-
-## Automatic operating-system task routing
-
-For Codex, add the following scoped instruction to
-~/.codex/AGENTS.md:
-
-- For tasks concerning the local operating system, desktop,
-  themes, icons, windows, panels, applications, packages,
-  services or system configuration, read
-  ~/.agents/skills/debian/SKILL.md and its relevant guides first.
-- Discover the actual desktop and session before selecting
-  configuration interfaces. Never assume GNOME or Wayland.
-- Follow the Debian skill for native system integration,
-  verification and privilege handling.
-
-Verified with an identical desktop theming query before
-and after adding the routing instruction.
-
-Before: queried GNOME schemas, reported incorrect settings.
-After: loaded SKILL.md and theming.md, identified MATE/X11,
-and correctly reported all five independently verified settings.
-
-The agent also disclosed the sandbox-related dconf warning.
-
-Reported token consumption: 5482 before, 7845 after.
-This is a single paired experiment, not a statistical benchmark.
-
-### Selective routing verification
-
-A generic Python exponential moving average implementation
-request completed without loading the Debian skill or
-making any tool calls.
-
-Reported token consumption: 4902.
-
-This negative control demonstrates that the global routing
-instruction did not trigger unnecessary skill loading for
-the tested ordinary programming task.
+This is an independent community project, not an official
+Debian, MATE, Omarchy or OpenAI project.
