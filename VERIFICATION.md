@@ -261,3 +261,38 @@ during intermediate GSettings writes remain unverified.
 The implementation is not a transactional configuration
 manager. File comparisons establish content equivalence,
 not complete filesystem metadata equivalence.
+
+## Managed post-mortem diagnosis
+
+Verified native systemd-coredump collection, discovery,
+compressed storage, private export and source-level GDB
+analysis on Debian 13.
+
+A fresh interactive Codex 0.179.0 session was asked to
+diagnose the controlled application crash without rerunning
+the application or modifying the system.
+
+The agent completed the diagnosis in 30 seconds.
+
+Results matched the independently established ground truth:
+- SIGSEGV, SEGV_MAPERR, fault address zero.
+- Null-pointer dereference at crash.c:5.
+- All three application stack frames correctly identified.
+- Originating null-pointer assignment correctly identified.
+- Immediate fault distinguished from originating cause.
+
+The agent reported no application rerun, source modification
+or system configuration changes, and that raw core data
+remained local.
+
+The final response was inspected, but the complete tool
+trace was not independently audited.
+
+Reported token consumption: 111.8k total, 87% cached input.
+
+Native diagnostic tools and skill guidance were sufficient
+for this experiment. No custom diagnostic executable was
+required.
+
+This is a successful individual integration experiment,
+not a statistical reliability benchmark.
