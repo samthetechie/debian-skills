@@ -63,7 +63,7 @@ command requires elevation.
 
 ## Verified reference environment
 
-Positron, Debian 13.8, MATE, Codex 0.171.0.
+The reference system, Debian 13.8, MATE, Codex 0.171.0.
 
 Verified:
 - /usr/bin/pkexec is installed.

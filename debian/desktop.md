@@ -107,7 +107,7 @@ Do not confuse sandbox restrictions with a need for root.
 Prefer the existing MATE Command Applet for displaying
 periodically updated command output in the panel.
 
-Verified on Positron with MATE panel 1.27.1-4.1:
+Verified on the reference system with MATE panel 1.27.1-4.1:
 
 - Applet IID: CommandAppletFactory::CommandApplet
 - Executable: /usr/lib/mate-applets/command-applet

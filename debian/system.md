@@ -151,7 +151,7 @@ Verify actual behaviour, not merely command exit status.
 ## Verified Codex sandbox behaviour
 
 Reference environment:
-- Positron, Debian 13.8, MATE, X11.
+- the reference system, Debian 13.8, MATE, X11.
 - Codex 0.171.0.
 - Kernel 6.12.74+deb13+1-amd64.
 - Tested 2026-12-18.
@@ -275,7 +275,7 @@ name matches the process name.
 Distinguish startup CPU consumption from steady-state
 CPU utilisation using interval-based measurements.
 
-Verified Suricata case on Positron:
+Verified Suricata case on the reference system:
 - Engine readiness required approximately 145 seconds.
 - 53748 rules loaded successfully.
 - Live packet capture confirmed.

@@ -66,7 +66,7 @@ Batch related queries and keep output bounded.
 
 ## Zsh glob handling
 
-Verified on Positron: unmatched filename globs abort
+Verified on the reference system: unmatched filename globs abort
 commands with "no matches found".
 
 For optional file collections, use find with quoted

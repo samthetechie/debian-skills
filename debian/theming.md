@@ -5,7 +5,7 @@ Reuse installed themes before creating new ones.
 
 ## Reference environment
 
-Verified on Positron:
+Verified on the reference system:
 - Debian 13.8, MATE 1.26.1, X11.
 - GTK theme: BlackMATE.
 - Icon theme: mate.
@@ -101,7 +101,7 @@ Distinguish this from execution errors.
 
 ## Verified theme override behaviour
 
-Tested on Positron with GTK 3.24.49:
+Tested on the reference system with GTK 3.24.49:
 
 - GTK_THEME=BlackMATE rendered a dark interface.
 - GTK_THEME=Adwaita rendered a light interface.
@@ -155,7 +155,7 @@ metadata, GTK assets, Marco decorations and icon inheritance.
 
 ## Verified custom theme creation
 
-Tested on Positron with GTK 3.24.49.
+Tested on the reference system with GTK 3.24.49.
 
 A temporary custom theme specified window background
 colour #243b53. The captured background pixel matched

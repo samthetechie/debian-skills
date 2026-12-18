@@ -105,7 +105,7 @@ Retain a rollback path.
 
 ## Verified inspection behaviour
 
-On Positron, static user systemd unit inspection and
+On the reference system, static user systemd unit inspection and
 XDG autostart discovery succeeded.
 
 Use find with quoted filename patterns for optional

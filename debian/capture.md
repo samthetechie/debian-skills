@@ -10,10 +10,6 @@ The reference environment uses MATE on X11.
 Inspect existing screenshot scripts, launchers and
 services before introducing new capture mechanisms.
 
-Positron has an existing screenshot-bridge.service
-unit definition. Its runtime state, protocol and
-capabilities require inspection before use.
-
 Reuse existing capture infrastructure when suitable.
 
 ## Screenshots
@@ -82,33 +78,6 @@ Do not bypass graphical access restrictions automatically.
 - man xclip
 - man ffmpeg
 
-## Verified Positron capture infrastructure
-
-Installed commands:
-- mate-screenshot, import
-- xprop, xwininfo, xrandr
-- ffmpeg
-- ~/.local/bin/screenshots
-
-Existing user service:
-- ~/.config/systemd/user/screenshot-bridge.service
-- ~/CODE/dev-tools/screenshot-bridge.py
-
-Source inspection established:
-- HTTP port 18765.
-- GET /health reports readiness.
-- POST /capture/{project} invokes project capture.
-- Desktop and mobile JPG outputs are checked for freshness.
-- The server binds to 0.0.0.0, not localhost exclusively.
-- The fixed verification header is not authentication.
-
-Runtime availability, network exposure and actual capture
-behaviour have not been verified.
-
-Do not use the bridge as a general privilege broker.
-Do not assume source comments accurately describe
-network bindings or security boundaries.
-
 ## Privilege authorisation
 
 Follow privileges.md when sandbox restrictions prevent
@@ -130,11 +99,8 @@ The following native command successfully captured the window:
 
 The resulting PNG was 360 x 180 pixels, 8-bit RGB.
 
-This verifies direct native window capture without requiring
-the screenshot bridge or additional packages.
+This verifies direct native window capture using installed tools.
 
-The screenshot bridge remains a separate, unverified
-execution path.
 
 ## Verified agent-initiated window capture
 
@@ -143,6 +109,6 @@ invoked by Codex after command-specific host execution approval.
 
 Output: /tmp/debian-gtk3-capture.png
 
-No screenshot bridge or root privileges were required.
+No additional capture service or root privileges were required.
 Image generation was verified; automated visual assessment
 was not performed.

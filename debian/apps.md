@@ -142,7 +142,7 @@ Do not assume runtime packages include development headers.
 
 ### Verified development environment
 
-Positron, Debian 13, December 2026:
+The reference system, Debian 13, December 2026:
 
 - Python 3.13.5.
 - PyGObject 3.50.0.
@@ -170,7 +170,7 @@ Recheck availability on other systems.
 
 ### Verified native graphical execution
 
-Native execution on Positron successfully demonstrated:
+Native execution on the reference system successfully demonstrated:
 - GTK3 window creation using /usr/bin/python3.
 - BlackMATE theme inheritance.
 - Button signal handling and widget state changes.
@@ -382,7 +382,7 @@ Preserve unrelated applets and the active session.
 
 Prefer installed runtimes and existing project conventions.
 
-Verified on Positron (Debian 13):
+Verified on the reference system (Debian 13):
 - Pygame 2.6.1
 - SDL2 2.32.4
 - LOVE 11.5
