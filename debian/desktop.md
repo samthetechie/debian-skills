@@ -258,3 +258,82 @@ No residual object configuration remained.
 Programmatic creation and removal require separate
 verification. Do not assume that directly modifying the
 object list reproduces all native cleanup behaviour.
+
+### Programmatic panel launcher lifecycle
+
+Verified on MATE panel 1.27.1-4.1 under X11.
+
+Graphical automation is not required to create or remove
+a live panel launcher. Use native GSettings interfaces.
+
+Before creation:
+- Discover the actual panel ID and suitable position.
+- Select an unused object ID.
+- Verify that its configuration subtree is empty.
+- Verify that the desktop filename does not already exist.
+- Capture the panel dconf dump and launcher directory.
+
+Create and validate the desktop entry in:
+~/.config/mate/panel2.d/default/launchers/
+
+Configure the object before registering it:
+
+    SCHEMA="org.mate.panel.object:/org/mate/panel/objects/$ID/"
+
+    gsettings set "$SCHEMA" object-type launcher
+    gsettings set "$SCHEMA" launcher-location "$FILENAME"
+    gsettings set "$SCHEMA" position "$POSITION"
+    gsettings set "$SCHEMA" toplevel-id "$PANEL"
+
+Register the object last. Use Debian's system Python
+and Gio to manipulate the string array safely:
+
+    /usr/bin/python3 - "$ID" <<'PY'
+    import sys
+    from gi.repository import Gio
+
+    object_id = sys.argv[1]
+    settings = Gio.Settings.new("org.mate.panel")
+    ids = settings.get_strv("object-id-list")
+    assert object_id not in ids
+    assert settings.set_strv("object-id-list", ids + [object_id])
+    Gio.Settings.sync()
+    PY
+
+The running panel displayed the new launcher without
+requiring a restart. Clicking it executed its command.
+
+To remove the object, unregister only its ID:
+
+    /usr/bin/python3 - "$ID" <<'PY'
+    import sys
+    from gi.repository import Gio
+
+    object_id = sys.argv[1]
+    settings = Gio.Settings.new("org.mate.panel")
+    ids = settings.get_strv("object-id-list")
+    assert ids.count(object_id) == 1
+    assert settings.set_strv(
+        "object-id-list",
+        [i for i in ids if i != object_id]
+    )
+    Gio.Settings.sync()
+    PY
+
+In the tested lifecycle, MATE automatically removed
+both the object configuration and its panel-owned
+desktop entry after unregistration.
+
+Verify cleanup before attempting manual deletion.
+Compare the complete configuration dump and launcher
+directory against the original baseline.
+
+Do not assume automatic deletion applies to external
+desktop entries or every other panel object type.
+
+Use scoped host approval if the agent sandbox prevents
+access to the live dconf session. Lack of graphical
+automation is not a blocker for this procedure.
+
+Do not restart the panel or reset its configuration
+merely to create or remove a launcher.
