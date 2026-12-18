@@ -134,3 +134,86 @@ Prefer narrowly scoped, explicitly approved native
 execution over indirect or incomplete measurements.
 
 Do not confuse sandbox restrictions with a need for root.
+
+## Crash notifications and interactive diagnosis
+
+The optional `scripts/crash-notify.py` adapter connects native
+systemd-coredump journal events to actionable MATE notifications.
+
+### Requirements
+
+- Configured and operational systemd-coredump.
+- Access to the current user's crash journal records.
+- Python 3 with PyGObject.
+- libnotify-bin, MATE notification daemon and MATE Terminal.
+- An installed and authenticated Codex CLI.
+- A graphical session with XDG_RUNTIME_DIR and session D-Bus.
+
+### Behaviour
+
+- Subscribes to new crash events using journalctl --follow.
+- Filters by crash message ID, current UID and trusted collector
+  executable metadata.
+- Presents Diagnose and Dismiss notification actions.
+- Launches interactive Codex only when Diagnose is selected.
+- Uses read-only sandboxing with on-request approval.
+- Passes crash identity rather than raw core contents.
+- Limits outstanding notifications to four.
+- Suppresses excess notifications without deleting crash records.
+- Uses a runtime advisory lock to prevent multiple listeners.
+- Reports worker exceptions and unexpected journal termination.
+
+### Foreground operation
+
+Run the following from the installed skill directory:
+
+    ./scripts/crash-notify.py
+
+Restrict notifications to a specific executable during testing:
+
+    ./scripts/crash-notify.py --exe /absolute/path/to/executable
+
+Stop foreground operation with Ctrl+C.
+
+### Optional MATE autostart
+
+Create a user-local XDG autostart desktop entry at:
+
+    ${XDG_CONFIG_HOME:-$HOME/.config}/autostart/debian-skills-crash-notify.desktop
+
+Use the following desktop entry, replacing SCRIPT_PATH with the
+absolute path to the installed crash-notify.py executable:
+
+    [Desktop Entry]
+    Type=Application
+    Name=Crash Diagnostics
+    Comment=Diagnose application crashes with Codex
+    Exec=/usr/bin/python3 "SCRIPT_PATH"
+    Icon=dialog-error
+    Terminal=false
+    OnlyShowIn=MATE;
+
+Validate with desktop-file-validate. Activate immediately using
+gio launch with the desktop entry path. No logout is required.
+
+### Removal
+
+Remove the user-local autostart entry. Identify the running
+adapter and its journalctl child using ps or pgrep. Stop only
+those verified processes. Confirm both have exited.
+
+Removing the adapter does not remove systemd-coredump or any
+stored crash records.
+
+### Limitations
+
+- XDG autostart does not provide automatic restart supervision.
+- Actual login and logout lifecycle behaviour remains unverified.
+- Events occurring while the listener is stopped are not replayed.
+- Excess notifications are deliberately suppressed under saturation.
+- The concurrency mechanism has been tested independently, not
+  under a real application crash storm.
+- Agent privacy instructions are not deterministic enforcement.
+- The collector executable filter is not a comprehensive security
+  boundary against a compromised host.
+- The adapter does not enable or configure core collection.

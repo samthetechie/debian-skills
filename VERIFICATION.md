@@ -296,3 +296,50 @@ required.
 
 This is a successful individual integration experiment,
 not a statistical reliability benchmark.
+
+## Native crash notification and agent handoff
+
+Verified on Debian 13 with MATE 1.26.1, systemd 257.13,
+Python 3.13 and Codex CLI 0.179.0.
+
+A controlled application crash generated a managed core record.
+The live journal subscription detected the event, displayed a
+native actionable notification and opened interactive Codex
+after the operator selected Diagnose.
+
+Codex correlated the crash identity and correctly diagnosed a
+NULL pointer dereference using GDB. Diagnostic runtime was
+2 minutes 14 seconds.
+
+An exported core initially had mode 0664 inside a mode 0700
+directory. Its permissions were corrected to 0600 and explicit
+private-export instructions were added to the generated prompt.
+
+A synthetic journal event was rejected by the trusted collector
+executable filter. Six genuine crash records had six unique
+identities; no duplicate suppression cache was introduced.
+
+A controlled concurrency experiment accepted four outstanding
+notifications, suppressed 996 additional submissions and recovered
+all four capacity slots. Worker success, failure and cancellation
+paths were tested.
+
+Executable discovery passed normal PATH, restricted PATH and
+missing-executable tests. Single-instance locking and lock recovery
+were verified interactively.
+
+The XDG autostart entry passed desktop-file-validate and was
+activated successfully using gio launch. A fresh ten-second
+journal subscription produced no historical records.
+
+Measured idle resource consumption after 172 seconds:
+
+- Combined RSS: 44.1 MiB.
+- Combined PSS: 25.8 MiB.
+- Combined private memory: 23.4 MiB.
+- Combined lifetime-average CPU: approximately 0.2%.
+
+Both processes were sleeping at measurement time.
+
+Actual login/logout behaviour, automatic failure recovery and
+complete crash-storm behaviour remain unverified.
