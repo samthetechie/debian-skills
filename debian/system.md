@@ -414,3 +414,89 @@ Prefer ordinary backtraces initially for real applications.
 Inspect logical size, allocated disk usage, permissions
 and retention policy. Delete temporary diagnostic artifacts
 when no longer required and authorised to do so.
+
+### Managed crash collection
+
+Debian provides systemd-coredump and coredumpctl through
+the optional systemd-coredump package.
+
+Inspect the package transaction and existing capture policy
+before installation. Installation changes system-wide kernel
+capture settings and login resource-limit policy.
+
+    apt-get -s install --no-install-recommends systemd-coredump
+
+Verify runtime configuration and collector availability:
+
+    cat /proc/sys/kernel/core_pattern
+    cat /proc/sys/kernel/core_pipe_limit
+    cat /proc/sys/fs/suid_dumpable
+    systemctl status systemd-coredump.socket
+    systemd-analyze cat-config systemd/coredump.conf
+
+Discover and inspect existing crashes:
+
+    coredumpctl --no-pager list
+    coredumpctl --no-pager info PID
+
+Identify the correct crash using executable, PID, timestamp
+and boot identity. Do not assume a PID is globally unique.
+
+Ordinary users may inspect their own crash records without
+access to the complete system journal. Journal permission
+warnings do not necessarily indicate capture failure.
+
+Collection is asynchronous. Inspect processing state before
+repeating a crash that is not immediately visible.
+
+The automatic stack trace may lack application symbols.
+Retrieve the core and analyse it with the matching executable
+using GDB when deeper diagnosis is required.
+
+Export into a private directory with restrictive permissions.
+An exported core was observed with mode 0664 under the
+normal shell umask; do not assume owner-only permissions.
+
+### Verified managed capture
+
+Debian 13, systemd-coredump 257.13-1~deb13u1.
+
+Installation required one package and 268 kB of additional
+installed storage, without dependency upgrades or removals.
+
+The same controlled executable used for conventional capture
+produced a managed SIGSEGV record visible to its owner.
+
+The compressed stored core was reported as 17.8 KiB.
+The exported ELF core was 299008 bytes.
+
+GDB reconstructed all application stack frames, source
+locations, local variables, registers and signal information.
+
+No elevated privileges were required for retrieval or analysis
+of the user's own crash.
+
+### Managed capture policy
+
+Inspect the installed version's documentation and configuration.
+The tested package defaults included external compressed storage,
+32 GiB individual dump limits, aggregate cleanup thresholds
+and age-based cleanup through systemd-tmpfiles.
+
+On the reference system the aggregate cleanup threshold was
+4 GiB, the free-space threshold was 4 GiB, and the configured
+age-based retention was two weeks.
+
+These thresholds are not hard quotas. Actual expiry and
+storage-pressure eviction were not tested.
+
+Installation changed fs.suid_dumpable from 0 to 2.
+The reference system preserved its original policy using a
+local sysctl drop-in setting fs.suid_dumpable=0.
+
+Do not apply this policy universally without inspecting
+the user's requirements and existing configuration.
+
+Package removal does not necessarily restore every runtime
+kernel parameter. Capture the original settings before
+installation and verify restoration when removing the collector.
