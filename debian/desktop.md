@@ -145,3 +145,31 @@ No live panel layout changes are necessary for this test.
 Use dpkg-query to determine the installed panel version.
 The mate-panel --version option was not supported in
 the verified environment.
+
+## Preserve the active desktop session
+
+Avoid logout, reboot and full desktop session restarts
+when a narrower component reload can achieve the same
+result.
+
+Prefer native component replacement mechanisms.
+Check supported options before execution.
+
+Preserve open applications, terminals, workspaces
+and ongoing engineering work. Restart only the
+component that needs to inherit the changed
+configuration.
+
+### Reload MATE panel environment
+
+On Debian 13 with LightDM and MATE X11, ~/.xsessionrc
+provides persistent session environment configuration.
+
+To apply changes to the running panel without logging out:
+
+    bash -c '. "$HOME/.xsessionrc"; nohup mate-panel --replace >/tmp/mate-panel-replace.log 2>&1 &'
+
+Verify environment inheritance through /proc/PID/environ.
+
+This procedure successfully applied MATE_PANEL_APPLETS_DIR
+while preserving the active desktop session.

@@ -280,3 +280,99 @@ must not unnecessarily delay successful tests.
 
 Clean up temporary processes, metadata and settings.
 Preserve existing panel configuration.
+
+### User-local applet deployment
+
+MATE applet metadata discovery and D-Bus service
+activation are independent mechanisms.
+
+MATE_PANEL_APPLETS_DIR accepts colon-separated
+metadata directories and replaces the default
+search path. Preserve /usr/share/mate-panel/applets
+when extending it.
+
+Register user-local D-Bus services under:
+    ${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services/
+
+Example service definition:
+
+    [D-BUS Service]
+    Name=org.mate.panel.applet.FACTORY_ID
+    Exec=/absolute/path/to/applet-executable
+
+Immediate discovery of newly created service files
+failed on the verified Debian 13 environment.
+
+Reloading the session bus configuration resolved it:
+
+    busctl --user call \
+        org.freedesktop.DBus /org/freedesktop/DBus \
+        org.freedesktop.DBus ReloadConfig
+
+Inspect discoverable services using:
+    busctl --user --activatable --no-pager list
+
+Inspect running services using:
+    busctl --user --acquired --no-pager list
+
+Automatic factory activation, applet instantiation
+and user interaction were verified through the
+native mate-panel-test-applets container without
+manually starting the factory.
+
+Remove temporary service definitions and reload
+the session bus configuration after testing.
+
+Live panel discovery and factory shutdown after
+removing the final applet instance remain unverified.
+
+### Live applet deployment and removal
+
+Verified user-local deployment through:
+- ~/.xsessionrc environment configuration.
+- Native mate-panel --replace without logout.
+- User-local applet metadata and D-Bus service files.
+- Native Add to Panel discovery.
+- Automatic activation and interactive widget rendering.
+
+Remove the widget before uninstalling its registration.
+Remove its metadata and D-Bus service definition,
+then reload the session bus configuration.
+
+Removing registration files does not terminate an
+already running factory. This was observed during
+live deployment testing.
+
+Inspect remaining D-Bus ownership and verify process
+identity before terminating an orphaned factory.
+
+Automatic factory shutdown following removal of the
+last widget was not independently established.
+
+Persistent environment inheritance across a fresh
+login remains untested. Do not force logout to test it.
+
+### Applet uninstall safety
+
+Before terminating a custom applet factory or removing
+its registration files, verify that no configured
+panel objects reference its factory IID:
+
+    dconf dump /org/mate/panel/ | grep -F FACTORY_ID
+
+Do not proceed while references remain.
+
+Terminating a factory with a remaining panel object
+produced MATE's "has quit unexpectedly" dialog during
+live testing. The Delete action removes the failed
+panel object.
+
+Never use factory termination as a substitute for
+removing the widget through the native panel interface.
+
+After uninstalling, verify:
+- No persistent panel references.
+- No active or activatable D-Bus factory registration.
+- No remaining applet metadata or service files.
+
+Preserve unrelated applets and the active session.
