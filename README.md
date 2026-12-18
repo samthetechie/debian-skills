@@ -17,6 +17,8 @@ Built for Debian and MATE.
 - Configure keyboard shortcuts and scheduled tasks.
 - Build a hardware-accelerated game.
 - Diagnose an application crash.
+- Modify my desktop and verify that the original configuration can be restored.
+- Notify me when an application crashes and offer interactive diagnosis.
 
 The skills guide agents towards native tools, existing
 configuration mechanisms and observable verification.
@@ -30,7 +32,7 @@ configuration mechanisms and observable verification.
 - Verify results rather than assume success.
 - Load only the guidance relevant to the task.
 
-No additional daemon, agent runtime or skill manager.
+No additional agent runtime or skill manager is required.
 
 ## Requirements
 
@@ -101,10 +103,28 @@ Preserve any existing agent instructions.
 | [Privileges](debian/privileges.md) | Sandbox approval and Linux authentication |
 | [Contribute](debian/contribute.md) | Upstream development and Debian packaging |
 
+## Native integration
+
+The project includes reusable executable resources for operations
+where deterministic implementation is preferable to generated commands.
+
+- [MATE panel launcher](debian/scripts/mate-panel-launcher.py): create,
+  inspect and remove native panel launchers.
+- [Crash notifications](debian/scripts/crash-notify.py): connect native
+  crash events to actionable desktop notifications and interactive Codex
+  diagnosis.
+
+Crash notifications are optional. See the [hooks guide](debian/hooks.md)
+for requirements, activation, removal and limitations.
+
+No agent is invoked automatically when an application crashes.
+The user explicitly selects Diagnose.
+
 ## Verification
 
 The project includes native graphical regression tests
-for GTK3 applications, custom themes and MATE panel applets.
+for GTK3 applications, custom themes and MATE panel applets,
+alongside crash notification regression tests.
 
 See [VERIFICATION.md](VERIFICATION.md) for experimental
 results, tested capabilities and known limitations.
@@ -119,6 +139,9 @@ The installation symlink continues to reference the
 updated skills.
 
 ## Uninstalling
+
+If optional crash notifications are enabled, remove their autostart
+entry and stop the listener as described in the hooks guide first.
 
 Remove the installation symlink:
 

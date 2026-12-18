@@ -17,12 +17,12 @@ recommending tools or implementations. If a read fails, check
 the indexed filename before proceeding.
 
 - [Privileges](privileges.md): sandbox approval, Polkit and least-privilege execution.
-- [Desktop](desktop.md): windows, workspaces, panels, shortcuts, displays and input.
+- [Desktop](desktop.md): windows, workspaces, panels, reversible configuration, shortcuts, displays and input.
 - [Shell](shell.md): shells, terminal, PATH, aliases and scripts.
 - [Theming](theming.md): GTK, Marco, icons, cursors, fonts and wallpapers.
 - [Applications](apps.md): launchers, MIME associations, native GUI development, panel applets, games and GPU rendering.
-- [System](system.md): packages, hardware, services, networking and diagnostics.
-- [Hooks](hooks.md): scheduling, event triggers, autostart and automation.
+- [System](system.md): packages, hardware, services, networking and post-mortem crash diagnosis.
+- [Hooks](hooks.md): scheduling, event triggers, autostart, crash notifications and interactive agent handoff.
 - [Capture](capture.md): screenshots, clipboard, windows and visual verification.
 - [Contribute](contribute.md): upstream contribution and Debian packaging.
 
