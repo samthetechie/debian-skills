@@ -99,3 +99,33 @@ No root privileges were required.
 Do not attempt to resolve graphical sandbox restrictions
 by changing X11 access controls, filesystem permissions
 or elevating the application to root.
+
+## Recovering from sandbox restrictions
+
+A sandbox restriction does not establish that a native
+operating system capability is unavailable.
+
+When a required native command fails because the sandbox
+blocks access to the live desktop or user session:
+
+1. Identify the specific blocked operation.
+2. Request scoped host execution using on-request approval.
+3. Execute the command outside the sandbox if approved.
+4. Check its exit status, output and stderr.
+5. Continue the authorised task using the verified result.
+
+Do not merely report the sandbox restriction and abandon
+the task while scoped approval remains available.
+
+Explicitly approved host execution is the intended
+authorisation mechanism, not an unauthorised bypass.
+
+Verified with Codex 0.179.0 on Debian 13:
+- A sandboxed MATE dconf operation was reported blocked.
+- A subsequent explicitly approved host execution of
+  dconf dump /org/mate/panel/ succeeded with exit code 0
+  and no reported stderr warnings.
+
+If approval is denied or host execution still fails,
+report the specific remaining blocker. Do not broaden
+permissions automatically.
