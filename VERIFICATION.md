@@ -1,7 +1,7 @@
 # Development and verification record
 
 Native desktop and system administration skills for
-coding agents on Debian Linux, inspired by Omarchy.
+coding agents on Debian Linux.
 
 ## Design
 

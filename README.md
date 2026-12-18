@@ -5,7 +5,6 @@ Give your AI agent native Debian desktop skills.
 Inspect, customise, extend and troubleshoot your Linux
 desktop using natural language and existing system interfaces.
 
-Inspired by [Omarchy](https://omarchy.org/).
 Built for Debian and MATE.
 
 ## What can I ask my agent to do?
@@ -140,7 +139,7 @@ Prefer native interfaces, reproducible tests and documented
 observations over speculative configuration advice.
 
 This is an independent community project, not an official
-Debian, MATE, Omarchy or OpenAI project.
+Debian, MATE or OpenAI project.
 
 ## Licence
 
