@@ -269,8 +269,8 @@ including human interaction, with no runtime warnings.
 Development testing requires no root privileges,
 permanent metadata installation or live panel changes.
 
-Permanent applet deployment and automatic D-Bus
-activation of custom factories remain unverified.
+User-local deployment and automatic D-Bus activation
+were subsequently verified; see deployment below.
 
 ### Test design
 
@@ -323,8 +323,9 @@ manually starting the factory.
 Remove temporary service definitions and reload
 the session bus configuration after testing.
 
-Live panel discovery and factory shutdown after
-removing the final applet instance remain unverified.
+Live panel discovery was subsequently verified.
+Automatic factory shutdown after removing the final
+applet instance remains unverified.
 
 ### Live applet deployment and removal
 

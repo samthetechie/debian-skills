@@ -59,6 +59,59 @@ Run independent diagnostics independently; do not chain with &&.
 Preserve individual command exit statuses and errors.
 Distinguish command success from visibility of host state.
 
+## Native crash and failure diagnosis
+
+Distinguish process exit, signal termination, startup failure,
+blocked execution and resource exhaustion.
+
+### Service failures
+
+Inspect systemctl status, show and cat. Relevant properties
+include Result, ExecMainCode, ExecMainStatus and InvocationID.
+For forking services, successful ExecStart does not establish
+successful daemon initialisation.
+
+Use bounded journal queries. If journal access is restricted,
+inspect application-specific logs before requesting elevation.
+
+### Native crashes
+
+Inspect core dump policy:
+- ulimit -c
+- /proc/sys/kernel/core_pattern
+- /proc/sys/kernel/core_uses_pid
+
+Discover coredumpctl before relying on it.
+Use GDB for reproducible native crashes when available.
+Disable unnecessary debuginfod downloads during local tests.
+
+Verified: GDB intercepted SIGSEGV and produced a native
+backtrace for a disposable Python ctypes process.
+GDB's exit status is not the inferior process exit status.
+
+### Blocked processes
+
+Inspect process state, wait channel and file descriptors:
+- ps -o pid,ppid,stat,wchan:32,etime,pcpu,comm -p PID
+- /proc/PID/wchan
+- /proc/PID/fd/
+
+Distinguish lifetime CPU averages from interval utilisation.
+Prefer non-invasive inspection before attaching a debugger.
+
+Verified: a disposable Python process blocked on a pipe
+was identified through its wait channel and file descriptors.
+
+### Controlled diagnostic tests
+
+Use disposable processes and transient user services.
+Preserve existing service configuration and failure evidence.
+Clean up only test processes and test-specific failed units.
+
+Verified: a transient user service exiting with status 42
+reported Result=exit-code and ExecMainStatus=42, with
+corresponding journal evidence.
+
 ## Networking
 
 - ip: interfaces, addresses and routes.
