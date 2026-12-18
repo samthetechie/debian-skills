@@ -236,3 +236,23 @@ Use reversible stop/start experiments to measure overhead.
 Do not equate occupied swap with active memory pressure.
 Do not infer heavy-load performance from idle measurements.
 Disable automatic startup only with user authorisation.
+
+### Diagnostic output integrity
+
+When batching independent diagnostic commands:
+
+- Label each command's output explicitly.
+- Preserve individual exit statuses.
+- Bound verbose output at its source.
+- Prioritise evidence required for the requested diagnosis.
+- Do not interpret missing or truncated output as success.
+- Repeat only the specific check whose evidence is missing.
+
+An integrated read-only workstation audit verified native
+diagnostics, scoped host approval, prioritised reporting
+and respect for operational intent.
+
+Service-health evidence was incomplete because the approved
+batched command's output was not fully visible. The agent
+correctly reported this limitation rather than claiming
+that all services were healthy.
