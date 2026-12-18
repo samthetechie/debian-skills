@@ -70,3 +70,33 @@ execution remain to be verified during practical use.
 Edit the canonical repository files.
 Test changes against the actual environment.
 Document observed behaviour, not anticipated results.
+
+## Verified MATE launcher integration
+
+Tested on Positron with Debian 13, MATE and Codex CLI 0.179.0.
+
+| Launcher | Sandbox | Approval |
+|---|---|---|
+| Codex (On Request) | workspace-write | on-request |
+| Codex (Read Only) | read-only | on-request |
+
+Both application entries and MATE panel copies were updated.
+
+Application entries:
+- ~/.local/share/applications/codex-full-access.desktop
+- ~/.local/share/applications/codex-readonly.desktop
+
+Panel entries:
+- ~/.config/mate/panel2.d/default/launchers/codex-full-access.desktop
+- ~/.config/mate/panel2.d/default/launchers/codex-readonly-1.desktop
+
+Original filenames were retained to preserve panel references.
+
+Verified:
+- All four launcher names and execution arguments.
+- Desktop entry syntax using desktop-file-validate.
+- Codex executable availability and version.
+- Skill discovery through the canonical repository symlink.
+- Discovery of all eight topic guides.
+
+Runtime launching through MATE has not been independently tested.
