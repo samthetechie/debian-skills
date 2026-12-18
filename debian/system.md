@@ -309,3 +309,108 @@ Service-health evidence was incomplete because the approved
 batched command's output was not fully visible. The agent
 correctly reported this limitation rather than claiming
 that all services were healthy.
+
+## Post-mortem crash diagnosis
+
+A terminated process can be investigated using a retained
+core dump and its matching executable. A live debugger
+attachment is not required.
+
+### Discover the capture mechanism
+
+    cat /proc/sys/kernel/core_pattern
+    cat /proc/sys/kernel/core_uses_pid
+    cat /proc/sys/fs/suid_dumpable
+    ulimit -Sc
+    ulimit -Hc
+    command -v coredumpctl
+
+Distinguish conventional core files from piped core handlers.
+Do not assume systemd-coredump is installed.
+
+With core_pattern=core and core_uses_pid=1, conventional
+core files are named core.PID in the process working directory,
+subject to kernel capture conditions and resource limits.
+
+Enable capture for a specific test process using a subshell:
+
+    (ulimit -c unlimited; ./program)
+
+This does not change the parent shell's resource limit.
+Do not change global capture policy merely to diagnose
+a controlled test process.
+
+### Analyse an existing core
+
+Identify the file format and matching executable first.
+
+    file "$CORE"
+
+For trusted local executables and core files:
+
+    DEBUGINFOD_URLS="" gdb -nx -nh -batch \
+        -iex 'set debuginfod enabled off' \
+        -iex 'set auto-load off' \
+        -ex 'info threads' \
+        -ex 'thread apply all bt' \
+        -ex 'frame 0' \
+        -ex 'list' \
+        -ex 'info args' \
+        -ex 'x/i $pc' \
+        "$EXE" "$CORE"
+
+Inspect additional frames, local variables, registers
+and signal information when relevant:
+
+    frame 1
+    info locals
+    info registers
+    p $_siginfo
+
+Use architecture-specific register names only after
+identifying the architecture and faulting instruction.
+
+The core-loading output identifies the termination signal.
+The info program command may report that the program is
+not running; this is normal for post-mortem analysis.
+
+Preserve the matching executable and relevant libraries.
+Missing symbols, optimisation, binary mismatches and
+incomplete dumps can limit diagnostic accuracy.
+
+### Verified conventional capture
+
+Debian 13, GCC 14.2.0, GDB 16.3, x86-64.
+
+A controlled C program compiled with -g3 -O0 and
+-fno-omit-frame-pointer dereferenced a null pointer.
+
+The process exited with status 139 and produced a
+292 KiB logical-size ELF core file with permissions 0600.
+The parent shell's core limit remained zero.
+
+GDB reconstructed all three source-level stack frames,
+the null argument, the caller's local variable, the
+faulting instruction, register state and signal metadata.
+
+SIGSEGV, SEGV_MAPERR and fault address zero agreed with
+the source-level diagnosis.
+
+No additional packages, root privileges or persistent
+system configuration changes were required.
+
+### Privacy and storage
+
+Core dumps may contain credentials, tokens, private data
+and arbitrary process memory.
+
+Keep raw dumps local. Inspect only relevant diagnostic
+information and avoid exposing unnecessary memory contents
+to remote agents or services.
+
+Full backtraces with local variables may expose secrets.
+Prefer ordinary backtraces initially for real applications.
+
+Inspect logical size, allocated disk usage, permissions
+and retention policy. Delete temporary diagnostic artifacts
+when no longer required and authorised to do so.
