@@ -233,3 +233,28 @@ experiments but cannot protect against SIGKILL or power loss.
 Configured dimensions need not equal rendered geometry.
 Discover actual panel identifiers and geometry rather
 than assuming the reference system's configuration.
+
+### Verified native panel launcher lifecycle
+
+Creating a custom application launcher through the MATE
+panel interface produced three persistent changes:
+
+- A desktop entry in ~/.config/mate/panel2.d/default/launchers/.
+- A new object under /org/mate/panel/objects/.
+- The object ID appended to general/object-id-list.
+
+The new object contained four explicitly stored keys:
+launcher-location, object-type, position and toplevel-id.
+
+MATE reused an available object identifier. Do not assume
+that new identifiers are monotonically increasing.
+
+The launcher successfully executed a Zenity dialogue.
+
+Native Remove From Panel restored both the original dconf
+dump and launcher directory contents, verified using diff.
+No residual object configuration remained.
+
+Programmatic creation and removal require separate
+verification. Do not assume that directly modifying the
+object list reproduces all native cleanup behaviour.
