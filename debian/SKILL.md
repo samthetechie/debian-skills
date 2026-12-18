@@ -1,6 +1,6 @@
 ---
 name: debian
-description: Inspect, configure and troubleshoot Debian Linux and its desktop environment, including MATE, Marco, Caja, GTK themes, icons, panels, shortcuts, applications, packages, services and system settings.
+description: Inspect, configure, develop for and troubleshoot Debian Linux and MATE, including Marco, Caja, GTK themes, icons, panels, applets, shortcuts, native applications, games, GPU rendering, packages, services, automation, crash diagnosis and upstream contribution.
 ---
 
 # Debian
@@ -11,15 +11,20 @@ Discover the actual environment before making assumptions.
 ## Topic guides
 
 Read only the guides relevant to the requested task.
+Resolve guide paths relative to this SKILL.md using the exact
+filenames in the index below. Read the relevant guide before
+recommending tools or implementations. If a read fails, check
+the indexed filename before proceeding.
 
 - [Privileges](privileges.md): sandbox approval, Polkit and least-privilege execution.
 - [Desktop](desktop.md): windows, workspaces, panels, shortcuts, displays and input.
 - [Shell](shell.md): shells, terminal, PATH, aliases and scripts.
 - [Theming](theming.md): GTK, Marco, icons, cursors, fonts and wallpapers.
-- [Applications](apps.md): launchers, desktop entries, MIME associations and native GUI development.
+- [Applications](apps.md): launchers, MIME associations, native GUI development, panel applets, games and GPU rendering.
 - [System](system.md): packages, hardware, services, networking and diagnostics.
 - [Hooks](hooks.md): scheduling, event triggers, autostart and automation.
 - [Capture](capture.md): screenshots, clipboard, windows and visual verification.
+- [Contribute](contribute.md): upstream contribution and Debian packaging.
 
 ## Environment discovery
 
@@ -74,5 +79,3 @@ restrictions or Linux privileges affect an operation.
 - https://mate-desktop.org/docs/
 - https://specifications.freedesktop.org/
 - Installed manual pages and package documentation.
-
-- [Contribute](contribute.md): upstream contribution and Debian packaging.

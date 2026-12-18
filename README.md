@@ -100,3 +100,73 @@ Verified:
 - Discovery of all eight topic guides.
 
 Runtime launching through MATE has not been independently tested.
+
+## Extended development capabilities
+
+The application guide covers native GTK3 applications,
+MATE panel applets and hardware-accelerated graphics.
+
+The contribution guide covers upstream Git workflows
+and standard Debian package maintenance tools.
+
+Verified on Debian 13:
+- Pygame and PyOpenGL hardware-accelerated 3D rendering.
+- OpenGL 4.2 on Intel Bay Trail with Mesa.
+- SDL2 and LOVE installation.
+- Git, GitHub CLI, devscripts, quilt and lintian availability.
+
+Full Debian package builds and LOVE rendering remain untested.
+
+## Automatic skill discovery
+
+Verified with Codex 0.179.0 from the user's home directory,
+without explicitly invoking $debian.
+
+The agent selected the Debian skill, resolved apps.md,
+verified GTK3 and MatePanelApplet 4.0 imports, and
+recommended the existing native applet smoke tests.
+
+An earlier attempt incorrectly inferred applications.md
+instead of apps.md. Explicit guide path resolution
+instructions were added, and the subsequent test passed.
+
+Successful run: three tool calls, 10,622 reported tokens,
+no system modifications.
+
+## Automatic operating-system task routing
+
+For Codex, add the following scoped instruction to
+~/.codex/AGENTS.md:
+
+- For tasks concerning the local operating system, desktop,
+  themes, icons, windows, panels, applications, packages,
+  services or system configuration, read
+  ~/.agents/skills/debian/SKILL.md and its relevant guides first.
+- Discover the actual desktop and session before selecting
+  configuration interfaces. Never assume GNOME or Wayland.
+- Follow the Debian skill for native system integration,
+  verification and privilege handling.
+
+Verified with an identical desktop theming query before
+and after adding the routing instruction.
+
+Before: queried GNOME schemas, reported incorrect settings.
+After: loaded SKILL.md and theming.md, identified MATE/X11,
+and correctly reported all five independently verified settings.
+
+The agent also disclosed the sandbox-related dconf warning.
+
+Reported token consumption: 5482 before, 7845 after.
+This is a single paired experiment, not a statistical benchmark.
+
+### Selective routing verification
+
+A generic Python exponential moving average implementation
+request completed without loading the Debian skill or
+making any tool calls.
+
+Reported token consumption: 4902.
+
+This negative control demonstrates that the global routing
+instruction did not trigger unnecessary skill loading for
+the tested ordinary programming task.
