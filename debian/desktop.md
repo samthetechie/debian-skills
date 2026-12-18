@@ -199,3 +199,37 @@ effective schema defaults or live graphical equivalence.
 
 Panel launcher files are stored separately from dconf.
 A dconf backup alone is not a complete panel backup.
+
+### Verified live panel modification and rollback
+
+Tested with MATE panel 1.27.1-4.1 on X11.
+
+The top panel size was changed through:
+
+    gsettings set \
+        org.mate.panel.toplevel:/org/mate/panel/toplevels/top/ \
+        size 40
+
+Measured results:
+- Configured size: 24 -> 40 -> 24.
+- X11 window height: 26 -> 41 -> 26 pixels.
+- Bottom panel geometry remained unchanged.
+- Top panel window identity remained unchanged.
+- Complete panel dconf dumps matched after restoration.
+- No panel restart or logout was required.
+
+For reversible changes:
+- Capture both effective and explicitly stored values.
+- Preserve the original configuration before modification.
+- Restore an explicitly stored value using dconf write.
+- Restore an originally unset key using dconf reset.
+- Verify actual graphical behaviour using xwininfo.
+- Compare configuration dumps before and after.
+- Retain backups until verification succeeds.
+
+A shell exit trap can assist recovery during controlled
+experiments but cannot protect against SIGKILL or power loss.
+
+Configured dimensions need not equal rendered geometry.
+Discover actual panel identifiers and geometry rather
+than assuming the reference system's configuration.
