@@ -62,8 +62,9 @@ have been exercised through Codex.
 Sandbox restrictions and native authorisation mechanisms
 are documented alongside experimental findings.
 
-Actual graphical capture and combined Codex-to-Polkit
-execution remain to be verified during practical use.
+Native graphical capture and agent-initiated capture have
+been verified. Combined Codex-to-Polkit execution remains
+untested.
 
 ## Development
 
@@ -170,3 +171,19 @@ Reported token consumption: 4902.
 This negative control demonstrates that the global routing
 instruction did not trigger unnecessary skill loading for
 the tested ordinary programming task.
+
+## Portable installation verification
+
+Installation and removal were tested using an isolated
+temporary directory.
+
+- All ten skill files were accessible through the symlink.
+- Removing the symlink preserved the source files.
+- No root privileges were required.
+- The existing active installation remained unchanged.
+
+This verifies the installation mechanism, not compatibility
+with every agent or a fresh Debian installation.
+
+Personal screenshot infrastructure was removed from the
+portable skills. Native X11 capture remains supported.
