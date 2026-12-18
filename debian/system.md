@@ -500,3 +500,23 @@ the user's requirements and existing configuration.
 Package removal does not necessarily restore every runtime
 kernel parameter. Capture the original settings before
 installation and verify restoration when removing the collector.
+
+### Private managed core export
+
+Verified owner-only export using a private temporary directory
+and restrictive umask:
+
+    (
+        set -e
+        umask 077
+        CORE_DIR=$(mktemp -d)
+        coredumpctl --output="$CORE_DIR/core" dump "$PID"
+        stat -c '%a %s %n' "$CORE_DIR" "$CORE_DIR/core"
+    )
+
+The directory had mode 0700 and the exported core mode 0600.
+Binary comparison confirmed identical contents to the earlier
+export made using the normal shell umask.
+
+Use a fresh destination to avoid inheriting permissions
+from an existing file.
