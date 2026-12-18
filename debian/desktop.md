@@ -101,3 +101,47 @@ Prefer narrowly scoped, explicitly approved native
 execution over indirect or incomplete measurements.
 
 Do not confuse sandbox restrictions with a need for root.
+
+## Native Command Applet
+
+Prefer the existing MATE Command Applet for displaying
+periodically updated command output in the panel.
+
+Verified on Positron with MATE panel 1.27.1-4.1:
+
+- Applet IID: CommandAppletFactory::CommandApplet
+- Executable: /usr/lib/mate-applets/command-applet
+- Relocatable schema: org.mate.panel.applet.command
+- Configuration keys: command, interval, show-icon, width.
+
+Use lightweight, bounded commands that terminate promptly.
+Avoid expensive polling and unintended side effects.
+Reuse existing scripts and measurement interfaces.
+
+## Isolated applet testing
+
+MATE provides /usr/bin/mate-panel-test-applets.
+
+Supported options include:
+- --iid
+- --prefs-path
+- --size
+- --orient
+- --display
+
+The Command Applet was successfully exercised using
+a dedicated temporary preferences path and a harmless
+printf command.
+
+Use a unique preferences path for each test.
+Remove only that temporary configuration afterwards.
+
+A timeout exit status of 124 is expected when using
+timeout to terminate the test container. It does not
+independently establish successful applet rendering.
+
+No live panel layout changes are necessary for this test.
+
+Use dpkg-query to determine the installed panel version.
+The mate-panel --version option was not supported in
+the verified environment.
