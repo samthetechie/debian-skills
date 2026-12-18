@@ -181,5 +181,12 @@ The repository contains tests/gtk3-smoke.py for repeatable
 verification.
 
 Programmatic widget activation was tested, not physical
-mouse input. Agent-sandbox graphical execution remains
-to be verified.
+mouse input.
+
+Agent graphical execution was subsequently verified using
+Codex 0.179.0 with workspace-write and on-request approval.
+The initial sandboxed execution failed GTK initialisation.
+After command-specific approval, the same test passed
+without root privileges or additional packages.
+
+Follow privileges.md when graphical session access is blocked.

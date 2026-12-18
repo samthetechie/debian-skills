@@ -83,3 +83,19 @@ affected operation.
 Do not circumvent the denial through another mechanism.
 
 Verify the actual result after authorised execution.
+
+## Verified graphical session authorisation
+
+Codex 0.179.0, workspace-write, on-request approval:
+
+    timeout 15s /usr/bin/python3 tests/gtk3-smoke.py
+
+Initial sandbox execution failed GTK initialisation.
+One-time approval of the exact command enabled successful
+host graphical execution, widget interaction and X11 capture.
+
+No root privileges were required.
+
+Do not attempt to resolve graphical sandbox restrictions
+by changing X11 access controls, filesystem permissions
+or elevating the application to root.

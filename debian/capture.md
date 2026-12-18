@@ -135,3 +135,14 @@ the screenshot bridge or additional packages.
 
 The screenshot bridge remains a separate, unverified
 execution path.
+
+## Verified agent-initiated window capture
+
+The native GTK3 capture regression test also passed when
+invoked by Codex after command-specific host execution approval.
+
+Output: /tmp/debian-gtk3-capture.png
+
+No screenshot bridge or root privileges were required.
+Image generation was verified; automated visual assessment
+was not performed.
