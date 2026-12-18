@@ -190,3 +190,93 @@ After command-specific approval, the same test passed
 without root privileges or additional packages.
 
 Follow privileges.md when graphical session access is blocked.
+
+## Native MATE panel applet development
+
+Prefer existing panel applets before implementing custom
+widgets. The Command Applet can display script output
+without additional dependencies; see desktop.md.
+
+For custom interactive widgets, use Python, PyGObject,
+GTK3 and the native MatePanelApplet 4.0 API.
+
+Optional development dependency:
+    gir1.2-matepanelapplet-4.0
+
+Verified on Debian 13 with MATE panel 1.27.1-4.1.
+Installing the introspection package required 54.3 kB
+of additional disk space and no other package changes.
+
+Use an out-of-process factory:
+
+    MatePanelApplet.Applet.factory_main(
+        factory_id,
+        True,
+        MatePanelApplet.Applet.__gtype__,
+        callback,
+        None
+    )
+
+The factory registers on the session D-Bus as:
+    org.mate.panel.applet.FACTORY_ID
+
+The callback receives the applet instance, applet IID
+and optional user data. Populate the applet with GTK3
+widgets and return True for a supported IID.
+
+### Development and verification
+
+Use MATE_PANEL_APPLETS_DIR to supply temporary
+.mate-panel-applet metadata to mate-panel-test-applets.
+
+The metadata contains an [Applet Factory] section
+and a section named after the applet identifier.
+Use InProcess=false for the Python factory.
+
+Start the factory explicitly during development.
+Load the applet using:
+
+    mate-panel-test-applets \
+        --iid=FACTORY_ID::APPLET_ID \
+        --prefs-path=UNIQUE_SETTINGS_PATH \
+        --size=medium \
+        --orient=top
+
+Always supply an explicit preferences path. Omitting
+it produced GLib critical warnings during testing.
+Providing it eliminated the observed warnings.
+
+Verify factory registration, widget instantiation,
+interaction and runtime diagnostics independently.
+
+Reference implementation and regression test:
+    tests/mate-applet-smoke.py
+    tests/mate-applet-smoke.sh
+
+These files are in the debian-skills repository root,
+one directory above the debian skill directory.
+
+Run the test from the repository:
+    ./tests/mate-applet-smoke.sh
+
+Click the test button. The harness automatically
+terminates the test container after successful
+interaction.
+
+Verified end-to-end execution: 3.570 seconds,
+including human interaction, with no runtime warnings.
+
+Development testing requires no root privileges,
+permanent metadata installation or live panel changes.
+
+Permanent applet deployment and automatic D-Bus
+activation of custom factories remain unverified.
+
+### Test design
+
+Use observable completion conditions rather than
+fixed delays. Timeouts bound failure duration; they
+must not unnecessarily delay successful tests.
+
+Clean up temporary processes, metadata and settings.
+Preserve existing panel configuration.

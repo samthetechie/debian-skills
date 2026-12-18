@@ -1,2 +1,4 @@
 
 .backup-debian-*
+
+__pycache__/
