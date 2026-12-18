@@ -167,3 +167,19 @@ Recheck availability on other systems.
 - https://docs.gtk.org/glib/
 - man zenity
 - man gtk-builder-tool
+
+### Verified native graphical execution
+
+Native execution on Positron successfully demonstrated:
+- GTK3 window creation using /usr/bin/python3.
+- BlackMATE theme inheritance.
+- Button signal handling and widget state changes.
+- GLib timer callbacks and clean application shutdown.
+- X11 window capture using ImageMagick import.
+
+The repository contains tests/gtk3-smoke.py for repeatable
+verification.
+
+Programmatic widget activation was tested, not physical
+mouse input. Agent-sandbox graphical execution remains
+to be verified.

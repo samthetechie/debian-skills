@@ -118,3 +118,20 @@ Prefer narrowly scoped, explicitly approved native
 execution over indirect or incomplete measurements.
 
 Do not confuse sandbox restrictions with a need for root.
+
+## Verified native X11 window capture
+
+A GTK3 test application obtained its X11 window identifier
+using window.get_window().get_xid() with GdkX11 available.
+
+The following native command successfully captured the window:
+
+    import -window WINDOW_ID OUTPUT.png
+
+The resulting PNG was 360 x 180 pixels, 8-bit RGB.
+
+This verifies direct native window capture without requiring
+the screenshot bridge or additional packages.
+
+The screenshot bridge remains a separate, unverified
+execution path.
