@@ -343,3 +343,22 @@ Both processes were sleeping at measurement time.
 
 Actual login/logout behaviour, automatic failure recovery and
 complete crash-storm behaviour remain unverified.
+
+### Listener termination and recovery
+
+The desktop-launched listener was terminated using SIGTERM
+while idle. Both the Python adapter and its journalctl child
+had exited within one second.
+
+Relaunching the existing XDG autostart entry using gio launch
+successfully created a new listener and journal subscription.
+
+A subsequent foreground invocation correctly reported that
+the listener was already running and exited.
+
+The hypothesised orphan-process failure was not reproduced.
+No implementation changes were justified by this experiment.
+
+Termination during an active notification, the underlying
+child termination mechanism and normal graphical session
+logout remain unverified.
